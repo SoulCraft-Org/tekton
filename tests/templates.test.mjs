@@ -57,10 +57,10 @@ test('templates: the Code Project template links its agents, and the explorer ag
   }
 });
 
-test('templates: the Code Project template carries no em dash and links Git Crafter instead of copying it', () => {
+test('templates: the Code Project template carries no em dash and links Bastion instead of copying it', () => {
   const readme = readFileSync('templates/claude/code-project/README.md', 'utf8');
   assert.ok(!readme.includes('\u2014'), 'em dash');
-  assert.match(readme, /SoulCraft-Org\/git-crafter\/(tree|blob)\/main\/templates\/projects/);
+  assert.match(readme, /SoulCraft-Org\/bastion\/(tree|blob)\/main\/templates\/projects/);
 });
 
 test('templates: pages.html draws page-index.json, the one page list, and readings stay out of git', () => {
