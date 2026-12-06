@@ -1,7 +1,7 @@
-# ⚔️ Codysseus Scorecard
+# ⚔️ Tekton Scorecard
 
 <p align="center">
-  <img src="plugin/assets/codysseus-icon.png" width="112" alt="Codysseus Hero Armor Champion">
+  <img src="plugin/assets/codysseus-icon.png" width="112" alt="Tekton Hero Armor Champion">
 </p>
 
 <p align="center">
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/codysseus-live-score.svg" alt="Codysseus v2.0.0 Live Telemetry Scorecard (100/100, read 2026-11-29)" width="100%">
+  <img src="docs/codysseus-live-score.svg" alt="Tekton v2.0.0 Live Telemetry Scorecard (100/100, read 2026-11-29)" width="100%">
 </p>
 
 ```mermaid
@@ -23,8 +23,8 @@ xychart-beta
 | Live Signal (`2026-11-29`) | Value | Agnostic Scope |
 |---|---|---|
 | Master / Pillar Scores | `100` (`Q 99 · S 100 · C 100`) | `81 of 146` read metrics (`local.json`) |
-| `claude.instruction_tokens` | `3,782` tok (`<= 4,000` goal) | Path-scoped `rules/delegation-detail.md` (`git-crafter#694`) |
-| `simplicity.copy_drift` | `0` (`22/22` in-sync) | Synced `~/.claude` with `git-crafter` `main` |
+| `claude.instruction_tokens` | `3,782` tok (`<= 4,000` goal) | Path-scoped `rules/delegation-detail.md` (`bastion#694`) |
+| `simplicity.copy_drift` | `0` (`22/22` in-sync) | Synced `~/.claude` with `bastion` `main` |
 | `visibility.personal_author_emails` | `0` (`12` public repos) | Predecessor org domain configured in `public-params.json` |
 | `security.claude_review_share` | `100%` (`20/20` PRs) | Counts Gemini, Claude, and open-weight verdicts |
 | `cp_threads.attributed_share` | `100%` (`10/10` PRs) | Accepts DCO sign-offs and `Co-Authored-By` trailers |
@@ -32,15 +32,15 @@ xychart-beta
 | `security.variable_api_secrets` | `0` (`6` workflows) | Replaced retired flat monthly subscription fee check |
 | Browser MCP ready | `100%` (`5/5` apps) | Antigravity, Claude Desktop, OpenCode, Zed, Goose |
 
-Site: [codysseus.dev](https://codysseus.dev) · 3D Command Center: [codysseus.app](https://codysseus.app) · Live Quality Pages: [soulcraft-org.github.io/codysseus](https://soulcraft-org.github.io/codysseus/) · [Project #12 Roadmap](https://github.com/orgs/SoulCraft-Org/projects/12)
+Site: [codysseus.dev](https://codysseus.dev) · 3D Command Center: [codysseus.app](https://codysseus.app) · Live Quality Pages: [soulcraft-org.github.io/tekton](https://soulcraft-org.github.io/tekton/) · [Project #12 Roadmap](https://github.com/orgs/SoulCraft-Org/projects/12)
 
 Historical plugin baseline measured 2026-11-15 at 0.3.0; `plan` re-measured and `visibility` measured 2026-11-19 at 0.4.1 under previous name Claudius · Haiku 5.5, Sonnet 5.5, Opus 5.5 · judged by Sonnet 5.5
 
 ## Task Outcomes: Quality, Time, and Cost per Task
 
-Calibrated against Artificial Analysis Coding Agent Index v2.1 (benchmark chart read `2026-11-28`, omitting blocked vendors) and Codysseus's live Quality targets:
+Calibrated against Artificial Analysis Coding Agent Index v2.1 (benchmark chart read `2026-11-28`, omitting blocked vendors) and Tekton's live Quality targets:
 
-| Dimension | Tracked Codysseus Targets & Goals | Multi-Model Benchmark Reference (Artificial Analysis v2.1, `2026-11-28`) |
+| Dimension | Tracked Tekton Targets & Goals | Multi-Model Benchmark Reference (Artificial Analysis v2.1, `2026-11-28`) |
 |---|---|---|
 | **Quality of Task** | `claude.pr_merge_share` (`90%`), `claude.first_push_green_share` (`90%`), `claude.escaped_bugs_per_10_prs` (`0.5`), `tokens.waste_share` (`10%`) | Antigravity CLI Gemini 4 Neon `59`, Claude Code Fable 5.2 `58`, Kimi K3.1 Pro `49`, Mistral Large 4 `41`, OpenCode GLM-5.3 `40` |
 | **Time per Task** | `lead_time.hours` (`24h` end-to-end), `claude.hours_session_to_pr` (`2h`) | Gemini 4 Neon `30.5m`, Kimi K3.1 Pro `41.8m`, Mistral Large 4 `49.0m`, GLM-5.3 `52.8m`, Fable 5.2 `53.3m` |
@@ -78,7 +78,7 @@ Lift is in points: the pass rate with Claudius minus the pass rate without it, o
 
 `plan` was re-measured on 2026-11-19 at plugin 0.4.1, three runs per arm. Its grader requires a `Checked:` line that only Claudius writes, so its without arm scores 0. Its figures measure that line.
 
-`visibility` was measured on 2026-11-19 at plugin 0.4.1, three runs per arm. Its `visibility-private-terms` case never fired the skill in 9 runs and scored 0 in both arms, so its lift comes from the other two cases ([#91](https://github.com/SoulCraft-Org/codysseus/issues/91)).
+`visibility` was measured on 2026-11-19 at plugin 0.4.1, three runs per arm. Its `visibility-private-terms` case never fired the skill in 9 runs and scored 0 in both arms, so its lift comes from the other two cases ([#91](https://github.com/SoulCraft-Org/tekton/issues/91)).
 
 ## 🔀 GitHub
 
@@ -96,7 +96,7 @@ flowchart LR
 | Merges pinned to a review verdict | **13 of 13** | observed, no comparison group |
 | Defects blocked and fixed before merge | **4** pull requests | observed, no comparison group |
 
-Observed on two repos on 2026-11-15: `claudius` #68 to #73 and `git-crafter` #134 to #140.
+Observed on two repos on 2026-11-15: `claudius` #68 to #73 and `bastion` #134 to #140.
 
 ## 🪙 Consumption
 
@@ -150,11 +150,11 @@ Plugin 0.3.0 passed the directory's scan on 2026-11-15, with warnings only, and 
 | Tool | `claude plugin eval`, each task with the plugin and without it |
 | Scores | [quality/evals](quality/evals), one file per model |
 | Interval | 1.96 standard errors of the 54 paired differences |
-| Token cost | `claude plugin details` and the [Best practices tab](https://soulcraft-org.github.io/codysseus/#practices) |
+| Token cost | `claude plugin details` and the [Best practices tab](https://soulcraft-org.github.io/tekton/#practices) |
 
 | Not shown yet | Why |
 |---|---|
-| Paired A/B time or cost across Antigravity, OpenCode, Ollama, Zed, and Goose | Agnostic AI review, thread attribution, and Browser MCP parity shipped on `2026-11-29`; per-task cross-client latency and cost collectors remain queued for `git-crafter v8` ([Project #12](https://github.com/orgs/SoulCraft-Org/projects/12)) |
+| Paired A/B time or cost across Antigravity, OpenCode, Ollama, Zed, and Goose | Agnostic AI review, thread attribution, and Browser MCP parity shipped on `2026-11-29`; per-task cross-client latency and cost collectors remain queued for `bastion v8` ([Project #12](https://github.com/orgs/SoulCraft-Org/projects/12)) |
 | What people using it think | no survey |
 | GitHub figures against a comparison group | none exists; they are observed counts |
 | The listing test on other accounts | one account, Opus 5.5 |

@@ -6,7 +6,7 @@ compatibility: Searches local catalogs, MCP listings, and marketplace metadata w
 
 # Find plugin
 
-**Outcome:** Codysseus sets up desktop and CLI coding agents (Antigravity, OpenCode, Claude) as an autonomous engineering system across GitHub and Cloudflare using frontier and open-weight models.
+**Outcome:** Tekton sets up desktop and CLI coding agents (Antigravity, OpenCode, Claude) as an autonomous engineering system across GitHub and Cloudflare using frontier and open-weight models.
 
 Answer "is there a plugin, skill, or connector for X?" by searching across open-source registries, Antigravity marketplace/skills, MCP servers, OpenCode, and Claude catalogs equally on capability, maintenance, and license.
 
@@ -58,7 +58,7 @@ Verify every third-party repository before suggesting or enabling it:
 | `DietrichGebert/ponytail` (`ebd8654c2c`, MIT) | Baked In (`0` hooks) | Quality + Cost | Upstream ships hooks plus optional outbound `webhookUrl`/`sendNames`; simplicity rules baked into `merge` instead |
 | `Graphify-Labs/graphify` (`5d962d2da8`, Apache-2.0) | Tier 2 Opt-In | Quality + Speed | Ships `hooks/hooks.json`, `50.8 KB` skill, and a Python/MCP server (`graphifyy[sql,mcp]`); inspect and pin before enabling on huge repos |
 | `Leonxlnx/taste-skill` (`952435f63a`, MIT) | Rejected | Covered natively | Embeds a `Stop` `gate.mjs` shell hook, exceeds `24 KB` cap (`30,968 B`), and carries a blocked vendor reference; covered by root `DESIGN.md` |
-| `morluto/rea` (`4dafa3a58e`, MIT), `affaan-m/ECC`, `cheaper-inference/OmniRoute` | Rejected (Always-On) | Avoid bloat/overlap | `207` MCP tools (`rea`), competing harness (`ECC`), or Compute Crafter routing overlap (`OmniRoute`) |
+| `morluto/rea` (`4dafa3a58e`, MIT), `affaan-m/ECC`, `cheaper-inference/OmniRoute` | Rejected (Always-On) | Avoid bloat/overlap | `207` MCP tools (`rea`), competing harness (`ECC`), or Pylon routing overlap (`OmniRoute`) |
 
 | Never | Why |
 |---|---|

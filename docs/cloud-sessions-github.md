@@ -43,7 +43,7 @@ Some steps only a local session can do: project boards, admin settings, a sign-i
 | Step | Do |
 |---|---|
 | 1 | File an issue in the repo whose code is at fault. Say what to do, where, and what done looks like |
-| 2 | For a feature or an improvement, type it Feature, so the board's auto-add makes the card. See [Project board cards without org access](https://github.com/SoulCraft-Org/git-crafter/blob/main/templates/projects/board-access.md) in Git Crafter |
+| 2 | For a feature or an improvement, type it Feature, so the board's auto-add makes the card. See [Project board cards without org access](https://github.com/SoulCraft-Org/bastion/blob/main/templates/projects/board-access.md) in Bastion |
 | 3 | Name the local step in the pull request body, with the exact command |
 | 4 | Read the result after the local session runs. Auto-add can miss a card |
 

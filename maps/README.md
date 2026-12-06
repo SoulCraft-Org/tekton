@@ -1,6 +1,6 @@
 # Process maps
 
-**Outcome:** **Codysseus (`v2.0.0`)** measures engineering workflows across **Antigravity, OpenCode, Ollama, Zed, Goose, and Claude Desktop**, keeping Quality, Speed, and Consumption calibrated on real collector signals.
+**Outcome:** **Tekton (`v2.0.0`)** measures engineering workflows across **Antigravity, OpenCode, Ollama, Zed, Goose, and Claude Desktop**, keeping Quality, Speed, and Consumption calibrated on real collector signals.
 
 Seventeen active maps for an agent-driven repo (`12` core process maps, `pr-flow` and `hooks` page maps, `2` [cross-page maps](#brief-and-runtime-two-maps-that-span-several-pages), and `desktop-clients`), each step held to one collector-backed metric. Use them on your Process page once the pack is in your `quality/config.json` `packs` ([README](../README.md#quickstart)). Steps marked 🔒 read the machine that runs the sessions, so they show only on a `--local` page.
 

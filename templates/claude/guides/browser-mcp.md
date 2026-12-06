@@ -1,6 +1,6 @@
 # Universal Browser MCP Guide
 
-Connect any Codysseus desktop client to Chrome, Brave, Edge, or Safari over local MCP without sharing passwords or session tokens.
+Connect any Tekton desktop client to Chrome, Brave, Edge, or Safari over local MCP without sharing passwords or session tokens.
 
 ```mermaid
 flowchart LR
@@ -12,7 +12,7 @@ flowchart LR
   end
   CDP["chrome-devtools-mcp<br/>(--autoConnect or loopback CDP)"]
   WD["safaridriver WebDriver<br/>(macOS local WebKit)"]
-  subgraph Clients["Codysseus Desktop Hosts"]
+  subgraph Clients["Tekton Desktop Hosts"]
     AG["Antigravity / OpenCode<br/>Zed / Goose / Ollama"]
     CD["Claude Desktop<br/>(macOS sandbox -> loopback URL)"]
   end

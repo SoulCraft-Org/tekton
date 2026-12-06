@@ -6,7 +6,7 @@ The code here is under the Apache License 2.0. Section 6 of that licence grants 
 | --- | --- | --- |
 | Claudius (the name) | Colorado Startups, LTD. | Our mark |
 | Claude, Anthropic | Anthropic, PBC | Named only to describe compatibility. Claudius is not an Anthropic product and is not affiliated with Anthropic |
-| Git Crafter | SoulCraft-Org | Named only to describe what the pack builds on |
+| Bastion | SoulCraft-Org | Named only to describe what the pack builds on |
 | Apache-2.0 | n/a | Grants no trademark rights |
 
 A fork may say it is "based on Claudius". It may not call itself Claudius or use the Claudius name in a way that suggests Colorado Startups made or endorses it.

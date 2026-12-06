@@ -15,18 +15,18 @@ flowchart LR
 
 | You have | Do |
 |---|---|
-| An idea | Open a [Discussion in Ideas](https://github.com/SoulCraft-Org/codysseus/discussions/categories/ideas) |
+| An idea | Open a [Discussion in Ideas](https://github.com/SoulCraft-Org/tekton/discussions/categories/ideas) |
 | A bug | Open an issue with the bug form |
 | A security problem | [`SECURITY.md`](SECURITY.md); never a public issue |
-| Time now | Pick a [`good first issue`](https://github.com/SoulCraft-Org/codysseus/labels/good%20first%20issue) |
+| Time now | Pick a [`good first issue`](https://github.com/SoulCraft-Org/tekton/labels/good%20first%20issue) |
 
 ## 2. Run it
 
 ```bash
-git clone https://github.com/<you>/codysseus
-cd codysseus
+git clone https://github.com/<you>/tekton
+cd tekton
 node --test tests/*.test.mjs   # nothing to install
-node <git-crafter>/quality/collect.mjs --config quality/config.json --local   # the full page, on your machine only
+node <bastion>/quality/collect.mjs --config quality/config.json --local   # the full page, on your machine only
 ```
 
 ## 3. Change it

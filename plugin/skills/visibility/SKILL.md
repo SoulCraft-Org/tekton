@@ -6,7 +6,7 @@ compatibility: Needs the gh CLI signed in as an org owner, so private repos and 
 
 # Visibility
 
-**Outcome:** Codysseus sets up desktop and CLI coding agents (Antigravity, OpenCode, Claude) as an autonomous engineering system across GitHub and Cloudflare using frontier and open-weight models.
+**Outcome:** Tekton sets up desktop and CLI coding agents (Antigravity, OpenCode, Claude) as an autonomous engineering system across GitHub and Cloudflare using frontier and open-weight models.
 
 One audit per org: every repo, both sides checked, counts reported. It reads, then fixes what is reversible and safe (scanning on, a private repo's site private). Publishing a repo or deleting one is a one-way change, left to the owner as one exact line.
 
@@ -30,7 +30,7 @@ No `gh` (no shell tool, or `command -v gh` finds nothing): give the table below 
 
 | Measure | Where |
 |---|---|
-| Checks 1 to 5 | The Visibility tab of the Codysseus Quality page, one collector run. Goals: 0 private repos with a public page, 0 public repos without scanning, 0 personal emails in public history |
+| Checks 1 to 5 | The Visibility tab of the Tekton Quality page, one collector run. Goals: 0 private repos with a public page, 0 public repos without scanning, 0 personal emails in public history |
 | Not measured in CI | Checks 2, 3 and 5 need an admin token; without one they read not measured, never 0 |
 
 | Never | Why |
