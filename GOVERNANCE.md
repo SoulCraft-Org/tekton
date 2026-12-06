@@ -1,8 +1,8 @@
 # Governance
 
-**Outcome:** Codysseus turns desktop coding apps (Antigravity, OpenCode, Ollama, Zed, Goose, and Claude Desktop) into visual-first autonomous engineering workspaces, measuring Quality, Time per Task, and Cost per Task across frontier and open-weight models.
+**Outcome:** Tekton turns desktop coding apps (Antigravity, OpenCode, Ollama, Zed, Goose, and Claude Desktop) into visual-first autonomous engineering workspaces, measuring Quality, Time per Task, and Cost per Task across frontier and open-weight models.
 
-SoulCraft owns the project. AI agents run its day-to-day work under Git Crafter's [rules](https://github.com/SoulCraft-Org/git-crafter/tree/main/rules); people hold the seats in [`MAINTAINERS.md`](MAINTAINERS.md).
+SoulCraft owns the project. AI agents run its day-to-day work under Bastion's [rules](https://github.com/SoulCraft-Org/bastion/tree/main/rules); people hold the seats in [`MAINTAINERS.md`](MAINTAINERS.md).
 
 | Decision | Who decides |
 |---|---|

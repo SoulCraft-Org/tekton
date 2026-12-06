@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="assets/codysseus-icon.png" width="180" alt="Codysseus Hero Armor Champion">
+  <img src="assets/codysseus-icon.png" width="180" alt="Tekton Hero Armor Champion">
 </p>
 
-# 🛡️ Codysseus by SoulCraft
+# 🛡️ Tekton by SoulCraft
 
-**Outcome:** Codysseus turns AI coding desktop apps (Antigravity, OpenCode, Ollama, Zed, Goose, and Claude Desktop) into visual-first autonomous engineering workspaces, treating frontier models (Gemini, Claude) and open-weight models (Ollama Cloud, OpenRouter, Hugging Face, Workers AI) as equal first-class peers.
+**Outcome:** Tekton turns AI coding desktop apps (Antigravity, OpenCode, Ollama, Zed, Goose, and Claude Desktop) into visual-first autonomous engineering workspaces, treating frontier models (Gemini, Claude) and open-weight models (Ollama Cloud, OpenRouter, Hugging Face, Workers AI) as equal first-class peers.
 
-Codysseus keeps zero vendor lock-in: it works equally well with open-source plugins, MCP servers, local skill folders, and curated directories, loading capabilities progressively on demand.
+Tekton keeps zero vendor lock-in: it works equally well with open-source plugins, MCP servers, local skill folders, and curated directories, loading capabilities progressively on demand.
 
 | Skill | Use it when | Works with |
 |---|---|---|
@@ -21,7 +21,7 @@ Codysseus keeps zero vendor lock-in: it works equally well with open-source plug
 |---|---|
 | Antigravity | Native adapter and workspace setup: [adapters/antigravity/README.md](../adapters/antigravity/README.md) |
 | OpenCode | Reads root `AGENTS.md` and `.agents/skills/` or `plugin/skills/`: [adapters/antigravity/README.md](../adapters/antigravity/README.md#opencode-integration) |
-| Claude Code | `claude plugin marketplace add SoulCraft-Org/codysseus` then `claude plugin install codysseus@codysseus` |
+| Claude Code | `claude plugin marketplace add SoulCraft-Org/tekton` then `claude plugin install tekton@tekton` |
 
 ## Where it works
 
@@ -47,7 +47,7 @@ Each skill checks for `gh`, `git`, `claude`, or local catalogs first and degrade
 | `plain-voice` | ✅ +0.33 | ✅ +0.67 | ✅ +0.44 |
 | `visibility` | ✅ +0.33 | ✅ +0.33 | ✅ +0.33 |
 
-Baseline lift (with plugin minus without) was measured over the 18 tasks in [evals/](evals/) using `claude plugin eval` on 2026-11-15 (`plan` and `visibility` re-measured 2026-11-19 at plugin 0.4.1 under previous name Claudius). Reports: [quality/evals](https://github.com/SoulCraft-Org/codysseus/tree/main/quality/evals).
+Baseline lift (with plugin minus without) was measured over the 18 tasks in [evals/](evals/) using `claude plugin eval` on 2026-11-15 (`plan` and `visibility` re-measured 2026-11-19 at plugin 0.4.1 under previous name Claudius). Reports: [quality/evals](https://github.com/SoulCraft-Org/tekton/tree/main/quality/evals).
 
 ## What it runs and changes
 
@@ -66,6 +66,6 @@ Baseline lift (with plugin minus without) was measured over the 18 tasks in [eva
 | `plain-voice` | nothing | Nothing; returns text and change table |
 | `visibility` | `gh api`, `git clone`, `curl` | Enables secret scanning/push protection on public repos, sets private repo Pages private, reports counts |
 
-The plugin collects nothing and sends nothing of its own. `watch_workers.py` reads branches, PRs, and checks through your signed-in `gh` CLI, reads local worktree paths with read-only `git`, and stores only timestamps and SHAs in `$TMPDIR`. Details: [PRIVACY.md](https://github.com/SoulCraft-Org/codysseus/blob/main/PRIVACY.md).
+The plugin collects nothing and sends nothing of its own. `watch_workers.py` reads branches, PRs, and checks through your signed-in `gh` CLI, reads local worktree paths with read-only `git`, and stores only timestamps and SHAs in `$TMPDIR`. Details: [PRIVACY.md](https://github.com/SoulCraft-Org/tekton/blob/main/PRIVACY.md).
 
-Codysseus is an independent open-source project by SoulCraft and is not affiliated with Anthropic, Google, or any model vendor. Source: [SoulCraft-Org/codysseus](https://github.com/SoulCraft-Org/codysseus). Credits: [NOTICE](NOTICE).
+Tekton is an independent open-source project by SoulCraft and is not affiliated with Anthropic, Google, or any model vendor. Source: [SoulCraft-Org/tekton](https://github.com/SoulCraft-Org/tekton). Credits: [NOTICE](NOTICE).

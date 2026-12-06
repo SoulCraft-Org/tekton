@@ -6,7 +6,7 @@ compatibility: Supports Antigravity, OpenCode, and Claude Code CLI (claude, agy,
 
 # Equip
 
-**Outcome:** Codysseus sets up desktop and CLI coding agents (Antigravity, OpenCode, Claude) as an autonomous engineering system across GitHub and Cloudflare using frontier and open-weight models.
+**Outcome:** Tekton sets up desktop and CLI coding agents (Antigravity, OpenCode, Claude) as an autonomous engineering system across GitHub and Cloudflare using frontier and open-weight models.
 
 Treat official marketplaces, Antigravity plugins, OpenCode skills, MCP servers, and open-source community plugins equally. Prefer progressive on-demand loading (compact names up front, skill bodies and MCP schemas loaded on use) over forcing unused tools permanently into every turn or locking into one vendor.
 

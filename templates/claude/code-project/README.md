@@ -2,13 +2,13 @@
 
 **Outcome:** Claudius sets up the Claude desktop app as an autonomous, agentic system: you give the objective and the vision, and Claude plans, builds, reviews and merges on its own, asking you only about vision, billing, a one-way change or a step the platform forces.
 
-Set up a Claude Code Project (a coordinating conversation plus the cloud threads it starts) so each thread ships a pull request and nothing a repo relies on is skipped. The project, instructions and environment steps live in Git Crafter [`templates/projects`](https://github.com/SoulCraft-Org/git-crafter/tree/main/templates/projects). This folder adds the Claude-only parts and links, not copies, the rest.
+Set up a Claude Code Project (a coordinating conversation plus the cloud threads it starts) so each thread ships a pull request and nothing a repo relies on is skipped. The project, instructions and environment steps live in Bastion [`templates/projects`](https://github.com/SoulCraft-Org/bastion/tree/main/templates/projects). This folder adds the Claude-only parts and links, not copies, the rest.
 
 ## Quick start
 
 ```mermaid
 flowchart LR
-  A[1 Git Crafter projects template:<br/>project, instructions, environment] --> B[2 This folder:<br/>memory seeds, agents, tasks]
+  A[1 Bastion projects template:<br/>project, instructions, environment] --> B[2 This folder:<br/>memory seeds, agents, tasks]
   B --> C[3 Setup check message]
   C -->|pass| D[Threads: branch, draft PR]
   C -->|gap| E[Fix the gap, check again]
@@ -17,9 +17,9 @@ flowchart LR
 
 | # | Do | Who |
 |---|---|---|
-| 1 | Follow Git Crafter [`templates/projects/README.md`](https://github.com/SoulCraft-Org/git-crafter/blob/main/templates/projects/README.md) steps 1 to 4 | Claude, then owner for keys |
+| 1 | Follow Bastion [`templates/projects/README.md`](https://github.com/SoulCraft-Org/bastion/blob/main/templates/projects/README.md) steps 1 to 4 | Claude, then owner for keys |
 | 2 | Copy `agents/` to `.claude/agents/` in each attached repo. Paste the [memory seeds](#memory-seeds) into the first message. Create the [scheduled tasks](#scheduled-tasks) | Claude |
-| 3 | Send the setup check from Git Crafter [`templates/projects/README.md`](https://github.com/SoulCraft-Org/git-crafter/blob/main/templates/projects/README.md#steps) | Claude, as the first message of a thread |
+| 3 | Send the setup check from Bastion [`templates/projects/README.md`](https://github.com/SoulCraft-Org/bastion/blob/main/templates/projects/README.md#steps) | Claude, as the first message of a thread |
 
 ## Pages
 
@@ -52,7 +52,7 @@ Project memory is files that every cloud thread reads at start, kept on in claud
 | Run location | Where long runs go: this computer, GitHub, or the cloud, and when |
 | Billing decisions | What is bought, what is free, and the rule for new spend. Names only, no account ids |
 | Repo map | Which repos are attached, which are added when needed, and any dot-named repo worked in a Remote Control session |
-| Tracking | A bug, quick fix or error is an issue. A feature or improvement is a card. Both are recorded, finished or open ([tracking](https://github.com/SoulCraft-Org/git-crafter/blob/main/templates/projects/tracking.md)) |
+| Tracking | A bug, quick fix or error is an issue. A feature or improvement is a card. Both are recorded, finished or open ([tracking](https://github.com/SoulCraft-Org/bastion/blob/main/templates/projects/tracking.md)) |
 
 ## Subagents
 
@@ -69,7 +69,7 @@ These tasks are suggestions to set up as scheduled tasks. Each ends in an issue,
 | Task | When | Does |
 |---|---|---|
 | Dependency and CI sweep | Weekly | Files one issue per failing check or stale Dependabot PR (search first) and starts a worker thread on each. A green Dependabot PR merges after a fresh AI review |
-| Quality read | Weekly | Reads each Quality page, files one issue per missed metric (Git Crafter's issue sync) and starts a worker thread on the three biggest |
+| Quality read | Weekly | Reads each Quality page, files one issue per missed metric (Bastion's issue sync) and starts a worker thread on the three biggest |
 | Pin check | Monthly | Runs `bump-pins`, opens a PR if a pin moved |
 
 ### Recording local metrics (`quality/data/`)

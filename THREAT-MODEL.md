@@ -2,7 +2,7 @@
 
 | Read | Covers |
 |---|---|
-| 2026-11-14 | Every row below, against `main`; [Microsoft SDL](https://www.microsoft.com/en-us/securityengineering/sdl/practices) practice 3. Git Crafter's [THREAT-MODEL.md](https://github.com/SoulCraft-Org/git-crafter/blob/main/THREAT-MODEL.md) covers the engine, guards and sync tool |
+| 2026-11-14 | Every row below, against `main`; [Microsoft SDL](https://www.microsoft.com/en-us/securityengineering/sdl/practices) practice 3. Bastion's [THREAT-MODEL.md](https://github.com/SoulCraft-Org/bastion/blob/main/THREAT-MODEL.md) covers the engine, guards and sync tool |
 | Each PR | Adds a row for a new threat, secret, write scope or collector input |
 | Weekly | `security.threat_model_current` reads off past 7 days of grace (`quality/public-params.json` `params_for`) |
 
@@ -27,4 +27,4 @@ flowchart LR
 | [templates/claude/.claude/](templates/claude/.claude/) | An adopter's agent reads a key | Disclosure | Deny rules for `.env`, `*.pem`, `*.key`, `secrets/`, `~/.ssh`, `~/.aws`; `claude_settings.deny_coverage` scores them | Deny rules cover reads, not every tool |
 | [pages.yml](.github/workflows/pages.yml) deploy job | A pull request deploys a page | Tampering | `pages: write` and `id-token: write` sit on the deploy job alone. Its `if` admits a push or a manual run on `main` only. The privacy gate runs before the upload | None known |
 | Unread-metrics and score log steps in [pages.yml](.github/workflows/pages.yml) | The build log prints a home path, name or error text | Disclosure | Both run after the privacy gate that checked the run they read, and never fail the build. Each unread reason is cut to 160 characters. The score step prints only ids, statuses, values and goals, which are already on the public page | A reason can hold the first line of a collector's error, and a repo or owner name, which is already public |
-| Secrets (`PRIVACY_NAMES`) | A session prints a secret | Disclosure | Set from a file on stdin through the Git Crafter guard route; never on a command line | None known |
+| Secrets (`PRIVACY_NAMES`) | A session prints a secret | Disclosure | Set from a file on stdin through the Bastion guard route; never on a command line | None known |

@@ -1,12 +1,12 @@
 # Antigravity, OpenCode, and Cloudflare Integration
 
-Codysseus runs across desktop and CLI coding agents without vendor lock-in. Antigravity, OpenCode, and Claude share the same `AGENTS.md` contract, portable `SKILL.md` workflows, GitHub review gates, and Cloudflare deploy pipelines.
+Tekton runs across desktop and CLI coding agents without vendor lock-in. Antigravity, OpenCode, and Claude share the same `AGENTS.md` contract, portable `SKILL.md` workflows, GitHub review gates, and Cloudflare deploy pipelines.
 
 ```mermaid
 flowchart LR
   R[Shared AGENTS.md + plugin/skills] --> AGY[Antigravity<br/>generative_ui + invoke_subagent]
   R --> OC[OpenCode<br/>AGENTS.md + open-weight models]
-  R --> CL[Claude Code<br/>codysseus@codysseus]
+  R --> CL[Claude Code<br/>tekton@tekton]
   AGY --> GH[GitHub PR + CI + pinned SHA merge]
   OC --> GH
   CL --> GH
@@ -15,9 +15,9 @@ flowchart LR
 
 ## Antigravity native adapter
 
-Antigravity discovers workspace instructions from `AGENTS.md` and loads Codysseus skills natively when linked or installed into `.agents/skills/` or user plugin directories.
+Antigravity discovers workspace instructions from `AGENTS.md` and loads Tekton skills natively when linked or installed into `.agents/skills/` or user plugin directories.
 
-| Codysseus skill | Antigravity native primitive | How it runs |
+| Tekton skill | Antigravity native primitive | How it runs |
 |---|---|---|
 | `plan` | `generative_ui`, `ask_question`, `invoke_subagent` / `/swarm` | Renders interactive HTML/3D dependency graphs, probability gauges, and charts before launching isolated worktree subagents |
 | `merge` | `invoke_subagent`, `run_command` (`gh`, `git`) | Runs one fresh independent reviewer subagent across frontier or open-weight models, checks corrections, posts `Review: MERGE at <sha>`, and squash-merges at the pinned SHA |
@@ -48,7 +48,7 @@ OpenCode reads root `AGENTS.md` natively for project instructions and supports p
 
 ## Cloudflare integration
 
-Codysseus deploys web apps, visual plans, and serverless workers to Cloudflare using `wrangler`, the `cf` CLI, or Cloudflare MCP tools.
+Tekton deploys web apps, visual plans, and serverless workers to Cloudflare using `wrangler`, the `cf` CLI, or Cloudflare MCP tools.
 
 | Workload | Tool | Rule |
 |---|---|---|
@@ -61,4 +61,4 @@ Codysseus deploys web apps, visual plans, and serverless workers to Cloudflare u
 
 | Scope | Path | Rule |
 |---|---|---|
-| CI and credits | Git Crafter `ci-overflow.yml` and Compute Crafter `Auto-failover` | Switch automatically across free pools and subsidized credits under `$0` hard stops; never use pay-per-credit billing |
+| CI and credits | Bastion `ci-overflow.yml` and Pylon `Auto-failover` | Switch automatically across free pools and subsidized credits under `$0` hard stops; never use pay-per-credit billing |

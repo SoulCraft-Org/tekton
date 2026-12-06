@@ -2,7 +2,7 @@
 
 **Outcome:** Claudius sets up the Claude desktop app as an autonomous, agentic system: you give the objective and the vision, and Claude plans, builds, reviews and merges on its own, asking you only about vision, billing, a one-way change or a step the platform forces.
 
-The Claude-only files for a GitHub repo that Claude Code agents drive from the Claude desktop app. The files every agent reads (`AGENTS.md`, `CLAUDE.md`) come from Git Crafter [`templates/agents`](https://github.com/SoulCraft-Org/git-crafter/tree/main/templates/agents).
+The Claude-only files for a GitHub repo that Claude Code agents drive from the Claude desktop app. The files every agent reads (`AGENTS.md`, `CLAUDE.md`) come from Bastion [`templates/agents`](https://github.com/SoulCraft-Org/bastion/tree/main/templates/agents).
 
 ## All on, app-wide
 
@@ -24,10 +24,10 @@ The owner's rule (2026-11-19). One desktop app serves every repo and project, so
 
 ```mermaid
 flowchart LR
-  A[Git Crafter templates/agents] --> R[your repo]
+  A[Bastion templates/agents] --> R[your repo]
   B[this folder] --> R
   O[claude-plugins-official:<br/>5 Anthropic plugins] --> R
-  C[Git Crafter guards, user level] --> M[your Mac]
+  C[Bastion guards, user level] --> M[your Mac]
   R --> P[Claudius pack: your Quality page]
 ```
 
@@ -46,11 +46,11 @@ The deny list is a backstop, not a full blocklist. Claude Code's built-in check 
 
 | # | Do | Who |
 |---|---|---|
-| 1 | Copy Git Crafter `templates/agents/AGENTS.md` and `CLAUDE.md`; fill the `<...>` cells | Claude |
+| 1 | Copy Bastion `templates/agents/AGENTS.md` and `CLAUDE.md`; fill the `<...>` cells | Claude |
 | 2 | Copy this folder's files; skip `REVIEW.md` without Code Review. Install the plugins once per machine, at user scope ([Plugins](#plugins)) | Claude |
 | 3 | Desktop app settings (table below) | Claude, driving the app or Chrome; the owner only for a step the platform keeps for a person |
-| 4 | Install Git Crafter's guards and `merging` skill user-level: `tools/claude_os_sync.py`. Each guard's header gives its hook entry for `~/.claude/settings.json` | Claude |
-| 5 | Optional `@claude` in CI: Git Crafter `templates/ci/claude-review.yml`. It reads `CLAUDE_CODE_OAUTH_TOKEN`, made by `claude setup-token` on a Pro, Max, Ultra, Team or Enterprise plan. Never an API key | Claude, except the token, which `claude setup-token` makes for the owner (a step the platform forces) |
+| 4 | Install Bastion's guards and `merging` skill user-level: `tools/claude_os_sync.py`. Each guard's header gives its hook entry for `~/.claude/settings.json` | Claude |
+| 5 | Optional `@claude` in CI: Bastion `templates/ci/claude-review.yml`. It reads `CLAUDE_CODE_OAUTH_TOKEN`, made by `claude setup-token` on a Pro, Max, Ultra, Team or Enterprise plan. Never an API key | Claude, except the token, which `claude setup-token` makes for the owner (a step the platform forces) |
 | 6 | Add the Claudius pack for the Quality page: the [root README](../../README.md). Its Best practices tab scores your plugin and skills against Anthropic's directory checks and authoring rules, in CI too | Claude |
 
 No hooks sit in the repo's `settings.json`: a hook that points at a guard the machine lacks fails every call.
@@ -76,12 +76,12 @@ Sources, read 2026-11-26: [what carries over](https://code.claude.com/docs/en/cl
 |---|---|---|
 | Permission mode (prompt box) | Auto, never bypass | Auto: a classifier checks each action before it runs, so a build runs without prompts. Bypass turns off prompts and safety checks. Deny rules hold in both. A committed settings file cannot set it: use the selector or `~/.claude/settings.json` |
 | Worktree (prompt box row) | on | Parallel sessions never share a checkout |
-| Branch prefix | `claude/` | Matches Git Crafter's branch rule |
+| Branch prefix | `claude/` | Matches Bastion's branch rule |
 | Auto-archive after PR merge or close | on | Done sessions leave the sidebar |
 | Auto-fix (a PR's ⋮ menu) | on per PR | The app wakes the session on CI failures and review comments. Needs `gh` signed in |
 | Merge when ready | off | It turns on GitHub auto-merge; merges go through the `merging` skill's verdict |
 | Output style | Default | Explanatory and Learning add Insights to replies, and Learning stops for you to write code |
-| Effort | medium | Git Crafter `skills/merging/orchestrating.md`: Opus at medium runs sessions |
+| Effort | medium | Bastion `skills/merging/orchestrating.md`: Opus at medium runs sessions |
 | Plugins, skills, connectors and agents | **all on** | [All on, app-wide](#all-on-app-wide). Their cost per turn is in the chart below; `desktop_app.listing_tokens` reports it |
 | `/plugin`, Installed tab: **Not used recently** | monthly: put each one listed to work; keep it on | Listed after 14 days and 10 sessions unused |
 | `/skill-doctor` | monthly | Skills in the listing never invoked, with each one's context cost. Keep them on |

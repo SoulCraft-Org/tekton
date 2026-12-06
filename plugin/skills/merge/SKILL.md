@@ -6,9 +6,9 @@ compatibility: Needs the gh CLI signed in and git for PR actions. Supports any i
 
 # Merge
 
-**Outcome:** Codysseus sets up desktop and CLI coding agents (Antigravity, OpenCode, Claude) as an autonomous engineering system across GitHub and Cloudflare using frontier and open-weight models.
+**Outcome:** Tekton sets up desktop and CLI coding agents (Antigravity, OpenCode, Claude) as an autonomous engineering system across GitHub and Cloudflare using frontier and open-weight models.
 
-Independent review per PR, pinned to an exact commit SHA, so what merges is what was reviewed. An independent AI review is the approval ([GOVERNANCE](../../../GOVERNANCE.md)): per Git Crafter `skills/merging`, once checks are green and one fresh independent reviewer says `MERGE` at the head commit (plus fixes and one check of them), merge at that SHA without waiting for human sign-off. A review-only ask returns the verdict in chat.
+Independent review per PR, pinned to an exact commit SHA, so what merges is what was reviewed. An independent AI review is the approval ([GOVERNANCE](../../../GOVERNANCE.md)): per Bastion `skills/merging`, once checks are green and one fresh independent reviewer says `MERGE` at the head commit (plus fixes and one check of them), merge at that SHA without waiting for human sign-off. A review-only ask returns the verdict in chat.
 
 Requires `gh` signed in (`gh auth status`) and `git`. Independent reviewers may run on any frontier model (Gemini, Claude) or open-weight model (Ollama Cloud, OpenRouter, Hugging Face, Workers AI) via subagents or external review runners.
 

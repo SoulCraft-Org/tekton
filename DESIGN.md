@@ -1,6 +1,6 @@
 # DESIGN.md
 
-Visual and CSS token contract for Codysseus dashboards, interactive docs, and web surfaces. Plain Markdown contract inspired by Google Stitch `DESIGN.md` conventions (`VoltAgent/awesome-design-md` @ `fcc7028493`, MIT), enforced without external hooks or build dependencies.
+Visual and CSS token contract for Tekton dashboards, interactive docs, and web surfaces. Plain Markdown contract inspired by Google Stitch `DESIGN.md` conventions (`VoltAgent/awesome-design-md` @ `fcc7028493`, MIT), enforced without external hooks or build dependencies.
 
 ## 1. Visual Theme & Palette Tokens
 

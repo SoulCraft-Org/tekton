@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://soulcraft.computer/"><img src="https://img.shields.io/badge/Game-SoulCraft-0D1330?style=for-the-badge" alt="SoulCraft"></a>
-  <a href="https://soulcraft-org.github.io/codysseus/"><img src="https://img.shields.io/badge/Live_Score-100%2F100-52D18C?style=for-the-badge" alt="Live Score 100 of 100"></a>
+  <a href="https://soulcraft-org.github.io/tekton/"><img src="https://img.shields.io/badge/Live_Score-100%2F100-52D18C?style=for-the-badge" alt="Live Score 100 of 100"></a>
   <a href="https://github.com/orgs/SoulCraft-Org/projects/12"><img src="https://img.shields.io/badge/Roadmap-Project_%2312-2E8B57?style=for-the-badge" alt="Project 12 Roadmap"></a>
   <a href="#quality-time-and-cost-per-task-scorecard"><img src="https://img.shields.io/badge/Plugin_Lift-+52_pts_(63%25)-C42429?style=for-the-badge" alt="Plugin Lift +52 pts"></a>
   <a href="#desktop-coding-apps"><img src="https://img.shields.io/badge/Desktop_Apps-6_Peers-1E1820?style=for-the-badge" alt="6 Desktop Apps"></a>
@@ -75,7 +75,7 @@
 <p align="center">
   <a href="https://codysseus.dev">codysseus.dev</a> ·
   <a href="https://codysseus.app">codysseus.app (3D Command Center)</a> ·
-  <a href="https://soulcraft-org.github.io/codysseus/">Live Quality &amp; Process Pages</a> ·
+  <a href="https://soulcraft-org.github.io/tekton/">Live Quality &amp; Process Pages</a> ·
   <a href="SCORECARD.md">Full Scorecard</a> ·
   <a href="DESIGN.md">DESIGN.md (CSS &amp; Visual Contract)</a> ·
   Mascot: <a href="plugin/assets/codysseus-icon.png">codysseus-icon.png</a>
@@ -97,7 +97,7 @@ Calibrated on Artificial Analysis Coding Agent Index v2.1 (read `2026-11-28`):
 
 [Scorecard](SCORECARD.md): 18 tasks across 3 models (`2026-11-15`; `plan` & `visibility` updated `2026-11-19` at 0.4.1 under prior name Claudius).
 
-| [Best practices tab](https://soulcraft-org.github.io/codysseus/#practices): 11 of 11 at goal | [Publish map](https://soulcraft-org.github.io/codysseus/process.html#map-publish): 6 of 6 steps |
+| [Best practices tab](https://soulcraft-org.github.io/tekton/#practices): 11 of 11 at goal | [Publish map](https://soulcraft-org.github.io/tekton/process.html#map-publish): 6 of 6 steps |
 |---|---|
 | ![Best practices tab: quality, speed and consumption all 100](docs/best-practices-tab.jpg) | ![Publish map: Write, Trim, Test, Measure, Validate, Clear, all at goal](docs/publish-map.jpg) |
 
@@ -113,31 +113,31 @@ Live page proof, `2026-11-15`, commit `116d655`. Independent open-source project
 
 ### Repo Quality Pack Setup
 
-`../codysseus` and `../git-crafter` sit beside your repo:
+`../tekton` and `../bastion` sit beside your repo:
 
 | # | Step | Target |
 |---|---|---|
-| `1` | Adopt **Git Crafter** CI, open-repo files, and `AGENTS.md` | [Git Crafter quickstart](https://github.com/SoulCraft-Org/git-crafter#quickstart-3-steps) |
+| `1` | Adopt **Bastion** CI, open-repo files, and `AGENTS.md` | [Bastion quickstart](https://github.com/SoulCraft-Org/bastion#quickstart-3-steps) |
 | `2` | Connect client adapter (`adapters/antigravity/`, OpenCode `AGENTS.md`, or `templates/claude/`) | [adapters/antigravity/README.md](adapters/antigravity/README.md) |
-| `3` | Pin latest Codysseus release SHA in `quality/config.json` & collect | [the one local command](#the-one-local-command) |
+| `3` | Pin latest Tekton release SHA in `quality/config.json` & collect | [the one local command](#the-one-local-command) |
 
 ```bash
-U=https://github.com/SoulCraft-Org/codysseus
+U=https://github.com/SoulCraft-Org/tekton
 TAG=$(git ls-remote --tags --refs --sort=-v:refname $U 'v*' | head -1 | cut -d/ -f3)
 SHA=$(git ls-remote $U "refs/tags/$TAG" "refs/tags/$TAG^{}" | tail -1 | cut -f1)
-curl -fsS https://raw.githubusercontent.com/SoulCraft-Org/codysseus/$SHA/pack.json -o /tmp/pack.json
+curl -fsS https://raw.githubusercontent.com/SoulCraft-Org/tekton/$SHA/pack.json -o /tmp/pack.json
 node -e '
 const fs = require("fs"), c = JSON.parse(fs.readFileSync("quality/config.json"));
 const ids = JSON.parse(fs.readFileSync("/tmp/pack.json")).tabs.map((t) => (Array.isArray(t) ? t[0] : t.id ?? t));
-const own = "SoulCraft-Org/codysseus@";
+const own = "SoulCraft-Org/tekton@";
 c.packs = [...(c.packs ?? []).filter((p) => !String(p).startsWith(own)), own + process.argv[1]];
 if (Array.isArray(c.tabs)) c.tabs = [...new Set([...c.tabs, ...ids])];
 fs.writeFileSync("quality/config.json", JSON.stringify(c, null, 2) + "\n");' $SHA
-P=.code-os-packs/SoulCraft-Org/codysseus
+P=.code-os-packs/SoulCraft-Org/tekton
 [ -d $P ] || git clone -q $U $P
 git -C $P fetch -q --tags && git -C $P checkout -q $SHA
 for l in .code-os-packs/ quality/data/ quality/history/; do grep -qxF $l .gitignore 2>/dev/null || echo $l >> .gitignore; done
-node ../git-crafter/quality/collect.mjs --config quality/config.json --local
+node ../bastion/quality/collect.mjs --config quality/config.json --local
 ```
 
 ## 🧩 Repository Layout & Skills
@@ -148,14 +148,14 @@ node ../git-crafter/quality/collect.mjs --config quality/config.json --local
 | `adapters/antigravity/` | Native Antigravity, OpenCode, and Cloudflare guide | [adapters/antigravity/README.md](adapters/antigravity/README.md) |
 | `docs/` | 3D interactive Command Center, hero banner, SVGs, social preview | [docs/command-center.html](docs/command-center.html) |
 | `templates/claude/` | [pages.html](templates/claude/code-project/pages.html), [browser-mcp.md](templates/claude/guides/browser-mcp.md), root parity | [tests/templates.test.mjs](tests/templates.test.mjs) |
-| `pack.json`, `targets/`, `ideals/`, `maps/` | 21 current Quality tabs & 17 Process maps (pinned `5f70d6f` Git Crafter engine) | [maps/README.md](maps/README.md) |
+| `pack.json`, `targets/`, `ideals/`, `maps/` | 21 current Quality tabs & 17 Process maps (pinned `5f70d6f` Bastion engine) | [maps/README.md](maps/README.md) |
 | `quality/` & `tests/` | Public Pages build (`quality/public.mjs`), privacy gate (`tests/privacy.mjs`) | [NOTICE](NOTICE) · [TRADEMARKS.md](TRADEMARKS.md) |
 
 ## The One Local Command
 
 | Command / Gate | Purpose | Uploaded |
 |---|---|---|
-| `node <git-crafter>/quality/collect.mjs --config quality/config.json --local` | Writes `quality/data/local.json` & `quality/history/` (`tokens.plan_used` via optional `plan-usage.json`) | Never |
+| `node <bastion>/quality/collect.mjs --config quality/config.json --local` | Writes `quality/data/local.json` & `quality/history/` (`tokens.plan_used` via optional `plan-usage.json`) | Never |
 | [tests/privacy.mjs](tests/privacy.mjs) | Blocks `mode != ci`, local-only IDs, `/Users/` paths, emails, or `PRIVACY_NAMES` hits in `quality/public/dist` | CI / Pages |
 
 | Process map | Public steps | Why |

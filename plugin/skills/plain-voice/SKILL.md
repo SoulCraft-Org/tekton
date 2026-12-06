@@ -6,7 +6,7 @@ compatibility: Works in chat, desktop apps, and CLI agents with no tool. Reads p
 
 # Plain voice
 
-**Outcome:** Codysseus sets up desktop and CLI coding agents (Antigravity, OpenCode, Claude) as an autonomous engineering system across GitHub and Cloudflare using frontier and open-weight models.
+**Outcome:** Tekton sets up desktop and CLI coding agents (Antigravity, OpenCode, Claude) as an autonomous engineering system across GitHub and Cloudflare using frontier and open-weight models.
 
 Make writing short, visual and human. Keep what the original says.
 
