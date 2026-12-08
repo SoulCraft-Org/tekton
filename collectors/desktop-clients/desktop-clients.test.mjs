@@ -151,3 +151,18 @@ test('desktop-clients: browser_mcp_ready skips empty homes and ignores malformed
   assert.equal(badOut['desktop_clients.browser_mcp_ready'].value, 0);
   assert.deepEqual(badOut['desktop_clients.browser_mcp_ready'].detail, ['Antigravity:missing', 'OpenCode:missing']);
 });
+
+test('desktop-clients: local mode probes Devin and GitHub Copilot stores cleanly', async () => {
+  const repo = makeRepo();
+  const home = mkdtempSync(join(tmpdir(), 'dc-devin-copilot-'));
+  mkdirSync(join(home, '.config', 'devin'), { recursive: true });
+  mkdirSync(join(home, '.local', 'share', 'devin', 'cli'), { recursive: true });
+  writeFileSync(join(home, '.local', 'share', 'devin', 'cli', 'sessions.db'), '');
+  mkdirSync(join(home, '.copilot'), { recursive: true });
+  writeFileSync(join(home, '.copilot', 'session-store.db'), '');
+
+  const out = await collect({ root: repo, mode: 'local', home });
+  const m = out['desktop_clients.local_telemetry_ready'];
+  assert.equal(m.value, 100);
+  assert.deepEqual(m.detail, ['Devin:ok', 'GitHub Copilot:ok']);
+});

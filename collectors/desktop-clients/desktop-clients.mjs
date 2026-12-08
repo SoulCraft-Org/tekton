@@ -16,7 +16,7 @@ const TARGETS = JSON.parse(fs.readFileSync(new URL('../../targets/desktop-client
 export const metricIds = TARGETS.map((t) => t.id);
 
 const RULE_FILES = ['AGENTS.md', 'GEMINI.md', 'CLAUDE.md', '.rules', '.goosehints'];
-const SKILL_DIRS = ['plugin/skills', '.agents/skills', '.opencode/skills', '.claude/skills'];
+const SKILL_DIRS = ['plugin/skills', '.agents/skills', '.devin/skills', '.opencode/skills', '.github/skills', '.claude/skills'];
 const MAX_RULE_BYTES = 24000;
 const MAX_RULE_LINES = 200;
 const MAX_DESC_WORDS = 50;
@@ -89,6 +89,8 @@ function clientTelemetryProbe(home) {
     { app: 'Goose', marker: path.join(home, '.local', 'share', 'goose'), store: path.join(home, '.local', 'share', 'goose', 'sessions', 'sessions.db') },
     { app: 'Ollama', marker: path.join(home, '.ollama'), store: path.join(home, '.ollama') },
     { app: 'Claude Desktop', marker: path.join(home, '.claude'), store: path.join(home, '.claude', 'projects') },
+    { app: 'Devin', marker: path.join(home, '.config', 'devin'), store: path.join(home, '.local', 'share', 'devin', 'cli', 'sessions.db') },
+    { app: 'GitHub Copilot', marker: path.join(home, '.copilot'), store: path.join(home, '.copilot', 'session-store.db') },
   ];
   const installed = probes.filter((p) => fs.existsSync(p.marker));
   if (!installed.length) return { installed: 0, ready: 0, pct: 100 };
@@ -212,6 +214,16 @@ function browserMcpProbe(home) {
       app: 'Goose',
       markers: [path.join(home, '.config', 'goose'), path.join(home, '.local', 'share', 'goose')],
       check: () => hasBrowserMcpYaml(path.join(home, '.config', 'goose', 'config.yaml')),
+    },
+    {
+      app: 'Devin',
+      markers: [path.join(home, '.config', 'devin'), path.join(home, '.devin')],
+      check: () => hasBrowserMcpJson(path.join(home, '.config', 'devin', 'mcp_config.json'), 'mcpServers'),
+    },
+    {
+      app: 'GitHub Copilot',
+      markers: [path.join(home, '.copilot')],
+      check: () => hasBrowserMcpJson(path.join(home, '.copilot', 'mcp-config.json'), 'mcpServers'),
     },
   ];
   const installed = hosts.filter((h) => h.markers.some((m) => fs.existsSync(m)));

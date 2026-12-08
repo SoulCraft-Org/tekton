@@ -146,3 +146,32 @@ test('install: installs into ~/.agents/skills/tekton and reports legacy ~/.agent
   assert.equal(existsSync(join(home, '.agents', 'skills', 'tekton', 'AGENTS.md')), true);
   assert.equal(readFileSync(join(legacyDir, 'AGENTS.md'), 'utf8'), '# Legacy\n');
 });
+
+test('install: wires Devin Desktop, GitHub Copilot, and OpenCode with flat native skills and scores 100 on browser_mcp_ready', async () => {
+  const home = mkdtempSync(join(tmpdir(), 'tekton-3app-'));
+  const repo = mkdtempSync(join(tmpdir(), 'tekton-3app-repo-'));
+  writeFileSync(join(repo, 'AGENTS.md'), '# Agents\n\nFollow rules.\n');
+  mkdirSync(join(repo, 'plugin', 'skills', 'plan'), { recursive: true });
+  writeFileSync(join(repo, 'plugin', 'skills', 'plan', 'SKILL.md'), '---\nname: plan\ndescription: Short plan skill.\n---\n');
+
+  const summary = runInstall({
+    home,
+    platform: 'darwin',
+    withBrowserMcp: true,
+    clients: ['devin', 'github-copilot', 'opencode'],
+  });
+  assert.equal(summary.clients.filter((c) => c.status === 'updated').length, 3);
+  assert.equal(existsSync(join(home, '.config', 'devin', 'skills', 'plan', 'SKILL.md')), true);
+  assert.equal(existsSync(join(home, '.copilot', 'skills', 'plan', 'SKILL.md')), true);
+  assert.equal(existsSync(join(home, '.config', 'opencode', 'skills', 'plan', 'SKILL.md')), true);
+
+  const devinMcp = JSON.parse(readFileSync(join(home, '.config', 'devin', 'mcp_config.json'), 'utf8'));
+  assert.equal(devinMcp.mcpServers['chrome-devtools'].command, 'npx');
+  const copilotMcp = JSON.parse(readFileSync(join(home, '.copilot', 'mcp-config.json'), 'utf8'));
+  assert.equal(copilotMcp.mcpServers['chrome-devtools'].type, 'local');
+  assert.deepEqual(copilotMcp.mcpServers['chrome-devtools'].tools, ['*']);
+
+  const metrics = await collect({ root: repo, mode: 'local', home });
+  assert.equal(metrics['desktop_clients.browser_mcp_ready'].value, 100);
+  assert.deepEqual(metrics['desktop_clients.browser_mcp_ready'].detail, ['OpenCode:ok', 'Devin:ok', 'GitHub Copilot:ok']);
+});

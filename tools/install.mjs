@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Cross-platform Tekton setup for Antigravity, Claude Desktop, OpenCode, Zed, Goose, and Ollama.
-// Configures shared skills (~/.agents/skills/tekton) and optional local browser MCP entries safely.
+// Cross-platform Tekton setup for Antigravity, Claude Desktop, OpenCode, Zed, Goose, Ollama, Devin, and GitHub Copilot.
+// Configures shared skills (~/.agents/skills/tekton plus native client skill folders) and optional local browser MCP entries safely.
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]']);
-export const CLIENT_IDS = ['antigravity', 'claude-desktop', 'opencode', 'zed', 'goose', 'ollama'];
+export const CLIENT_IDS = ['antigravity', 'claude-desktop', 'opencode', 'zed', 'goose', 'ollama', 'devin', 'github-copilot'];
 
 /** Validate that a CDP browser URL targets localhost/loopback without credentials. */
 export function validateBrowserUrl(rawUrl) {
@@ -36,9 +36,15 @@ function claudeConfigPath(home, platform) {
   return path.join(home, '.config', 'Claude', 'claude_desktop_config.json');
 }
 
+function devinConfigDir(home, platform) {
+  if (platform === 'win32') return path.join(home, 'AppData', 'Roaming', 'devin');
+  return path.join(home, '.config', 'devin');
+}
+
 /** Probe home directory for supported desktop coding clients and their MCP config locations. */
 export function detectClients(home = os.homedir(), platform = process.platform) {
   const root = path.resolve(home);
+  const devinDir = devinConfigDir(root, platform);
   const specs = [
     {
       id: 'antigravity',
@@ -67,6 +73,7 @@ export function detectClients(home = os.homedir(), platform = process.platform) 
       sectionKey: 'mcp',
       markers: [path.join(root, '.config', 'opencode'), path.join(root, '.local', 'share', 'opencode')],
       configPath: path.join(root, '.config', 'opencode', 'opencode.json'),
+      skillsDir: path.join(root, '.config', 'opencode', 'skills'),
     },
     {
       id: 'zed',
@@ -92,6 +99,28 @@ export function detectClients(home = os.homedir(), platform = process.platform) 
       markers: [path.join(root, '.ollama')],
       configPath: path.join(root, '.ollama'),
     },
+    {
+      id: 'devin',
+      name: 'Devin Desktop',
+      kind: 'json',
+      sectionKey: 'mcpServers',
+      markers: [
+        devinDir,
+        path.join(root, '.devin'),
+        path.join(root, 'Library', 'Application Support', 'Devin'),
+      ],
+      configPath: path.join(devinDir, 'mcp_config.json'),
+      skillsDir: path.join(devinDir, 'skills'),
+    },
+    {
+      id: 'github-copilot',
+      name: 'GitHub Copilot',
+      kind: 'json',
+      sectionKey: 'mcpServers',
+      markers: [path.join(root, '.copilot')],
+      configPath: path.join(root, '.copilot', 'mcp-config.json'),
+      skillsDir: path.join(root, '.copilot', 'skills'),
+    },
   ];
   return specs.map((spec) => ({
     ...spec,
@@ -100,8 +129,11 @@ export function detectClients(home = os.homedir(), platform = process.platform) 
 }
 
 function browserEntryFor(clientId, browserUrl) {
-  if (clientId === 'antigravity') {
+  if (clientId === 'antigravity' || clientId === 'devin') {
     return { command: 'npx', args: ['-y', 'chrome-devtools-mcp@latest', '--autoConnect'] };
+  }
+  if (clientId === 'github-copilot') {
+    return { type: 'local', command: 'npx', args: ['-y', 'chrome-devtools-mcp@latest', '--autoConnect'], env: {}, tools: ['*'] };
   }
   if (clientId === 'claude-desktop') {
     return { command: 'npx', args: ['-y', 'chrome-devtools-mcp@latest', `--browserUrl=${browserUrl}`] };
@@ -238,6 +270,10 @@ export function runInstall(options = {}) {
     if (!selected) {
       results.push({ id: client.id, name: client.name, status: 'skipped', reason: requestedList ? 'not_selected' : 'not_detected', config: displayPath(client.configPath, home) });
       continue;
+    }
+    if (!dryRun && client.skillsDir && existsSync(skillsSrc)) {
+      mkdirSync(client.skillsDir, { recursive: true });
+      cpSync(skillsSrc, client.skillsDir, { recursive: true });
     }
     if (client.kind === 'manual') {
       results.push({ id: client.id, name: client.name, status: client.detected ? 'detected' : 'ready', reason: 'uses_host_mcp_client', config: displayPath(client.configPath, home) });
