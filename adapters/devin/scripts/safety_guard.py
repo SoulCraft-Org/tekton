@@ -36,6 +36,7 @@ CRED_PATH_RE = re.compile(
     r"|~/\.netrc"
     r"|~/\.git-credentials"
     r"|~/Library/Keychains/"
+    r"|~/Library/Application Support/comfy-cli/secrets\.json"
     r"|~/Library/Preferences/(?:cloudflare|\.wrangler)/"
     r"|~/\.config/(?:cloudflare|\.wrangler)/"
     r"|(?:^|[/\s\"'])\.env(?:\.(?:local|production|staging))?(?:$|[\s\"';|&)])"
@@ -58,6 +59,11 @@ TOKEN_CMD_RE = re.compile(
     r"|git\s+credential\s+fill\b"
     r"|(?:printenv|env)\s*(?:$|[|;&])"
     r")"
+)
+
+BYPASS_FLAG_RE = re.compile(
+    r"--dangerously-skip-permissions\b"
+    r"|\bopencode\s+run\b[^;&|]*(?:--auto\b|--yolo\b)"
 )
 
 DESTRUCTIVE_RE = re.compile(
@@ -113,6 +119,8 @@ def check_file_tool(args: dict, blocked_paths: list) -> tuple[str, str]:
 def check_command_tool(cmd: str, machine: dict) -> tuple[str, str]:
     if TOKEN_CMD_RE.search(cmd):
         return "block", "Safety guard: command would print secrets or tokens."
+    if BYPASS_FLAG_RE.search(cmd):
+        return "block", "Safety guard: permission-bypass flag blocked."
     if DESTRUCTIVE_RE.search(cmd):
         return "block", "Safety guard: destructive one-way git/rm/admin command blocked."
     norm_cmd = normalize_home(cmd)
@@ -175,6 +183,12 @@ def self_test() -> int:
         ("block", {"tool_name": "exec", "tool_input": {"command": "cat ./server.key"}}),
         ("allow", {"tool_name": "exec", "tool_input": {"command": "node --test tests/plugin.test.mjs"}}),
         ("allow", {"tool_name": "exec", "tool_input": {"command": "gh pr merge 12 --squash --match-head-commit abc1234"}}),
+        ("block", {"tool_name": "exec", "tool_input": {"command": "claude -p \"x\" --dangerously-skip-permissions"}}),
+        ("block", {"tool_name": "exec", "tool_input": {"command": "agy --dangerously-skip-permissions -p x"}}),
+        ("block", {"tool_name": "exec", "tool_input": {"command": "opencode run -m ollama/glm-5.3:cloud --auto \"fix\""}}),
+        ("block", {"tool_name": "exec", "tool_input": {"command": "timeout 600 opencode run --yolo -m opencode-go/glm-5.4 \"fix\""}}),
+        ("block", {"tool_name": "exec", "tool_input": {"command": "cat ~/Library/Application Support/comfy-cli/secrets.json"}}),
+        ("allow", {"tool_name": "exec", "tool_input": {"command": "timeout 600 opencode run -w --archived -m openrouter/free \"fix\""}}),
         ("allow", {"toolCall": {"name": "run_command", "args": {"CommandLine": "git status"}}}),
     ]
     failures = []

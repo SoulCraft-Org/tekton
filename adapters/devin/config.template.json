@@ -129,5 +129,8 @@
         ]
       }
     ]
+  },
+  "agent": {
+    "subagent_model": "swe-2-1-high"
   }
 }

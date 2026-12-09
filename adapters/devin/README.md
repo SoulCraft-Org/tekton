@@ -20,6 +20,34 @@ flowchart LR
 | 4 | Install skills (local) | `node tools/install.mjs --clients devin` |
 | 5 | Sync to Devin Cloud | `devin auth login && devin plugins install SoulCraft-Org/tekton` |
 
+## Official Marketplace First
+
+Pick plugins from `CognitionAI/devin-marketplace` or verified vendor plugins only.
+
+```mermaid
+flowchart LR
+  Q["Need a connector"] --> A{"In CognitionAI/devin-marketplace?"}
+  A -->|yes| I1["devin plugins install CognitionAI/devin-marketplace#plugins/id"]
+  A -->|no| B{"Verified vendor plugin?"}
+  B -->|yes| I2["Install vendor plugin"]
+  B -->|no| X["Skip: zero unverified wrappers"]
+```
+
+| Rule | Why |
+| --- | --- |
+| Zero unverified wrappers | Provenance beats convenience |
+| Zero Docker-only MCPs where local `npx` exists | Fewer moving parts |
+| Prefer remote hosted MCP over stdio tokens | No hand-minted secrets |
+
+## Devin Desktop Settings
+
+| Setting | Value | Why |
+| --- | --- | --- |
+| `devin.cascade.readClaudeCodeConfig` | `false` | No legacy config bleed |
+| `devin.acp.preferredAgent` | `"devin-cli"` | One canonical harness |
+| `devin.agentNotifications` | `true` | Never miss a blocked worker |
+| `devin.disableAutoOpenEditedFiles` | `true` | Keeps the editor quiet during parallel lanes |
+
 ## Native Primitive Mapping
 
 | Tekton Skill | Devin Primitive | Behavior |
@@ -36,3 +64,5 @@ flowchart LR
 - `permission_mode: "smart"` auto-approves workspace edits and safe commands while checking unfamiliar commands.
 - `read_config_from` keeps `agents_standard: true` and `cloud: true` while isolating legacy third-party configs to avoid duplicate skills, hooks, or heavy local MCP servers.
 - `scripts/safety_guard.py` inspects only file paths and shell commands (never edit/write content bodies), returning exit code `2` with `{"decision": "block"}` on credential paths, secret printers, destructive one-way git/rm commands, or blocked local models (`machine.json` `allow_local_models: false`).
+- `BYPASS_FLAG_RE` blocks permission-bypass flags in any argument order: the `--dangerously-skip-permissions` flag anywhere, and `opencode run` combined with `--auto` or `--yolo`. Normal `opencode run -w --archived` stays allowed. Denylist entries cannot express flag order, so the guard enforces it deterministically.
+- A `PostToolUse` hook on `write|edit` can auto-sync visual plan HTML (for example a renderer turning `~/.devin/plans/*.md` into sibling HTML). Keep hook stdout clean JSON and fail open.

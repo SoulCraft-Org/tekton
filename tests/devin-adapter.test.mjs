@@ -16,7 +16,7 @@ const MANIFEST_FILE = join(ROOT, 'plugin', '.devin-plugin', 'plugin.json');
 
 test('devin safety_guard: --self-test passes all cases cleanly', () => {
   const out = execFileSync('python3', ['-I', SCRIPT_FILE, '--self-test'], { encoding: 'utf8' });
-  assert.match(out, /\b27\/27 ok\b/);
+  assert.match(out, /\b33\/33 ok\b/);
 });
 
 test('devin adapter templates: valid JSON, smart mode, clean isolation, no personal paths or em dashes', () => {
