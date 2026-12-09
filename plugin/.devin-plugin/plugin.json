@@ -1,0 +1,14 @@
+{
+  "name": "tekton",
+  "displayName": "Tekton by SoulCraft",
+  "description": "Desktop-app-agnostic autonomous engineering workflow pack for Devin, Antigravity, OpenCode, GitHub Copilot, Ollama, Zed, Goose, and Claude Desktop.",
+  "version": "0.4.6",
+  "author": {
+    "name": "SoulCraft",
+    "url": "https://github.com/SoulCraft-Org"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://codysseus.dev",
+  "repository": "https://github.com/SoulCraft-Org/tekton",
+  "icon": "./assets/codysseus-icon.png"
+}
