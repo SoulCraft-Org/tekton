@@ -67,7 +67,7 @@ jobs:
       - id: admin-app
         if: github.ref == 'refs/heads/main' && vars.QUALITY_READER_CLIENT_ID != ''
         continue-on-error: true
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.QUALITY_READER_CLIENT_ID }}
           private-key: ${{ secrets.QUALITY_READER_KEY }}
@@ -80,7 +80,7 @@ jobs:
           permission-organization-administration: read
           permission-members: read
 
-      - uses: SoulCraft-Org/git-crafter/actions/pages@feedd40e028a73d4eca485d455bdd20b8fa21a5a # v7.2.0
+      - uses: SoulCraft-Org/git-crafter/actions/pages@0719662ec0229ad14c8d1aca4a5f2dfd4c954abf # v7.2.0
         with:
           pages: process quality
           config: quality/public/process.json
